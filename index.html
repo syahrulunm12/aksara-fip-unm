@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AKSARA FIP UNM — Tapak Badai Ukir Sejarah di Pangkuan Zaman</title>
+  <meta name="description" content="Website resmi AKSARA FIP UNM — Apresiasi Komunitas Seni dan Sastra Fakultas Ilmu Pendidikan Universitas Negeri Makassar.">
+  <meta name="theme-color" content="#141312">
+  <meta property="og:title" content="AKSARA FIP UNM">
+  <meta property="og:description" content="Tapak Badai Ukir Sejarah di Pangkuan Zaman">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
+
+  <!-- ===================== NAVIGASI ===================== -->
+  <header class="nav" id="nav">
+    <div class="wadah nav-dalam">
+      <a href="#/beranda" class="brand" id="nav-brand" aria-label="Beranda"></a>
+      <nav class="menu" id="menu" aria-label="Menu utama">
+        <a href="#/beranda" data-nav="beranda">Beranda</a>
+        <a href="#/profil" data-nav="profil">Profil &amp; Sejarah</a>
+        <a href="#/divisi" data-nav="divisi">Divisi</a>
+        <a href="#/karya" data-nav="karya">Aktivitas &amp; Karya</a>
+        <a href="#/anggota" data-nav="anggota">Data Anggota</a>
+        <button class="tbl tbl-kecil tbl-gelap" data-buka-portal type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Portal Pengurus
+        </button>
+      </nav>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="konten">
+    <!-- ===================== BERANDA ===================== -->
+    <section class="view" data-view="beranda" hidden>
+      <div class="hero">
+        <div class="wadah hero-grid">
+          <div class="hero-teks">
+            <p class="alis" id="hero-kepanjangan"></p>
+            <h1 class="hero-judul" id="hero-nama"></h1>
+            <p class="hero-tagline" id="hero-tagline"></p>
+            <p class="hero-sambutan" id="hero-sambutan"></p>
+            <div class="hero-aksi">
+              <a href="#/divisi" class="tbl tbl-utama">Jelajahi Divisi</a>
+              <a href="#/karya" class="tbl tbl-garis">Baca Karya</a>
+              <a href="#/anggota" class="tbl tbl-teks">Cari Anggota →</a>
+            </div>
+          </div>
+          <div class="hero-logo-wrap">
+            <div class="hero-cincin" aria-hidden="true"></div>
+            <div id="hero-logo"></div>
+          </div>
+        </div>
+        <div class="wadah statistik" id="statistik"></div>
+      </div>
+
+      <div class="wadah blok">
+        <figure class="kutipan" id="kutipan"></figure>
+      </div>
+
+      <div class="wadah blok">
+        <div class="kepala-blok">
+          <div><p class="alis">Lima Layar Berkarya</p><h2>Divisi Lembaga</h2></div>
+          <a href="#/divisi" class="tautan">Lihat semua divisi →</a>
+        </div>
+        <div class="grid-divisi" id="beranda-divisi"></div>
+      </div>
+
+      <div class="wadah blok">
+        <div class="kepala-blok">
+          <div><p class="alis">Kabar dari Sekretariat</p><h2>Aktivitas &amp; Karya Terbaru</h2></div>
+          <a href="#/karya" class="tautan">Semua publikasi →</a>
+        </div>
+        <div class="grid-karya" id="beranda-terbaru"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PROFIL ===================== -->
+    <section class="view" data-view="profil" hidden>
+      <div class="kepala-halaman">
+        <div class="wadah">
+          <p class="alis">Profil &amp; Sejarah</p>
+          <h1 id="profil-judul"></h1>
+          <p class="lead" id="profil-kepanjangan"></p>
+        </div>
+      </div>
+
+      <div class="wadah blok">
+        <div class="filosofi">
+          <div class="filosofi-logo" id="filosofi-logo"></div>
+          <div>
+            <p class="alis">Makna Lambang</p>
+            <h2>Filosofi Logo</h2>
+            <ol class="daftar-filosofi" id="filosofi-list"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="wadah blok">
+        <div class="visi-misi">
+          <div class="kartu visi">
+            <p class="alis">Visi</p>
+            <p class="visi-teks" id="visi"></p>
+          </div>
+          <div class="kartu">
+            <p class="alis">Misi</p>
+            <ol class="daftar-misi" id="misi"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="wadah blok">
+        <div class="kepala-blok"><div><p class="alis">Kepengurusan</p><h2>Struktur Organisasi</h2></div></div>
+        <div class="bagan" id="struktur"></div>
+      </div>
+
+      <div class="wadah blok">
+        <div class="kepala-blok"><div><p class="alis">Jejak Langkah</p><h2>Linimasa Sejarah</h2></div></div>
+        <ol class="linimasa" id="sejarah"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== DIVISI ===================== -->
+    <section class="view" data-view="divisi" hidden>
+      <div class="kepala-halaman">
+        <div class="wadah">
+          <p class="alis">Divisi Lembaga</p>
+          <h1>Lima Layar, Satu Pelayaran</h1>
+          <p class="lead">Setiap divisi menyandang nama dari bahasa daerah Sulawesi Selatan — pengingat bahwa karya kami berakar pada tanah sendiri.</p>
+        </div>
+      </div>
+      <div class="wadah blok">
+        <div class="tab-divisi" id="tab-divisi" role="tablist" aria-label="Pilih divisi"></div>
+        <div id="panel-divisi" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ===================== KARYA ===================== -->
+    <section class="view" data-view="karya" hidden>
+      <div class="kepala-halaman">
+        <div class="wadah">
+          <p class="alis">Aktivitas &amp; Karya</p>
+          <h1>Arsip Kabar dan Karya</h1>
+          <p class="lead">Berita, agenda, dokumentasi, dan karya sastra anggota AKSARA.</p>
+        </div>
+      </div>
+      <div class="wadah blok">
+        <div class="alat">
+          <div class="chips" id="karya-filter" role="group" aria-label="Filter kategori"></div>
+          <label class="cari"><span class="sr">Cari publikasi</span>
+            <input type="search" id="karya-cari" placeholder="Cari judul atau penulis…" autocomplete="off">
+          </label>
+        </div>
+        <div class="grid-karya" id="karya-hasil"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ANGGOTA ===================== -->
+    <section class="view" data-view="anggota" hidden>
+      <div class="kepala-halaman">
+        <div class="wadah">
+          <p class="alis">Direktori</p>
+          <h1>Data Anggota</h1>
+          <p class="lead">Cari anggota berdasarkan nama atau Nomor Registrasi Anggota (NRA).</p>
+        </div>
+      </div>
+      <div class="wadah blok">
+        <div class="panel-filter">
+          <label class="cari lebar"><span class="sr">Cari nama atau NRA</span>
+            <input type="search" id="ang-cari" placeholder="Ketik nama atau NRA, mis. AKS.2024…" autocomplete="off">
+          </label>
+          <label class="pilih"><span>Divisi</span><select id="ang-div"></select></label>
+          <label class="pilih"><span>Program Studi</span><select id="ang-prodi"></select></label>
+          <label class="pilih"><span>Angkatan</span><select id="ang-angk"></select></label>
+          <label class="pilih"><span>Status</span><select id="ang-status"></select></label>
+        </div>
+        <div class="bilah-hasil">
+          <p id="ang-jumlah" aria-live="polite"></p>
+          <div class="tampilan" role="group" aria-label="Mode tampilan">
+            <button type="button" data-tampil="kartu" class="aktif">Kartu</button>
+            <button type="button" data-tampil="tabel">Tabel</button>
+          </div>
+        </div>
+        <div id="ang-hasil"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="kaki">
+    <div class="wadah kaki-grid">
+      <div class="kaki-brand" id="kaki-brand"></div>
+      <div>
+        <h3>Sekretariat</h3>
+        <p id="kaki-alamat"></p>
+        <ul class="kontak" id="kaki-kontak"></ul>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <ul class="kaki-menu">
+          <li><a href="#/profil">Profil &amp; Sejarah</a></li>
+          <li><a href="#/divisi">Divisi Lembaga</a></li>
+          <li><a href="#/karya">Aktivitas &amp; Karya</a></li>
+          <li><a href="#/anggota">Data Anggota</a></li>
+          <li><button type="button" class="tautan-tombol" data-buka-portal>Portal Pengurus</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wadah kaki-bawah">
+      <span id="kaki-hak"></span>
+      <span class="status-sync" id="status-sync"></span>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL BACA ===================== -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+    <div class="modal-latar" data-tutup-modal></div>
+    <article class="modal-isi">
+      <button class="tutup" data-tutup-modal aria-label="Tutup">×</button>
+      <div id="modal-konten"></div>
+    </article>
+  </div>
+
+  <!-- ===================== PORTAL PENGURUS ===================== -->
+  <div class="portal" id="portal" hidden role="dialog" aria-modal="true" aria-label="Portal Pengurus">
+    <header class="portal-kepala">
+      <div class="portal-brand" id="portal-brand"></div>
+      <div class="portal-akun" id="portal-akun"></div>
+      <button class="tutup gelap" id="portal-tutup" aria-label="Tutup portal">×</button>
+    </header>
+    <div class="portal-badan" id="portal-badan"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data-awal.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

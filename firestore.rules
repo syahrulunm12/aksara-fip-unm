@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Aturan keamanan Cloud Firestore — AKSARA FIP UNM
+// Semua orang boleh MEMBACA (website publik).
+// Hanya akun pengurus yang terdaftar di bawah yang boleh MENULIS.
+// PENTING: samakan daftar email ini dengan adminEmails di js/config.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isPengurus() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'pengurus@aksarafipunm.id'
+          // , 'sekretaris@aksarafipunm.id'
+        ];
+    }
+
+    match /aksara/{docId} {
+      allow read: if true;
+      allow write: if isPengurus();
+    }
+
+    match /anggota/{id} {
+      allow read: if true;
+      allow write: if isPengurus()
+        && (request.method == 'delete'
+            || (request.resource.data.nra is string
+                && request.resource.data.nra.size() > 0
+                && request.resource.data.nama is string));
+    }
+
+    match /publikasi/{id} {
+      allow read: if true;
+      allow write: if isPengurus();
+    }
+
+    // Tolak semua koleksi lain
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
